@@ -1,0 +1,216 @@
+{
+ "duration": 68.933,
+ "fps": 30,
+ "frames": 2068,
+ "segs": [
+  {
+   "id": "card1",
+   "shot": "card",
+   "engine": "free",
+   "f0": 0,
+   "f1": 170,
+   "uf0": 0
+  },
+  {
+   "id": "card2",
+   "shot": "card",
+   "engine": "free",
+   "f0": 170,
+   "f1": 260,
+   "uf0": 170
+  },
+  {
+   "id": "path",
+   "shot": "free",
+   "engine": "free",
+   "f0": 260,
+   "f1": 632,
+   "uf0": 260
+  },
+  {
+   "id": "cross",
+   "shot": "free",
+   "engine": "free",
+   "f0": 632,
+   "f1": 996,
+   "uf0": 632
+  },
+  {
+   "id": "leaves",
+   "shot": "free",
+   "engine": "free",
+   "f0": 996,
+   "f1": 1427,
+   "uf0": 996
+  },
+  {
+   "id": "card6",
+   "shot": "card",
+   "engine": "free",
+   "f0": 1427,
+   "f1": 1646,
+   "uf0": 1427
+  },
+  {
+   "id": "card7",
+   "shot": "card",
+   "engine": "free",
+   "f0": 1646,
+   "f1": 1808,
+   "uf0": 1646
+  },
+  {
+   "id": "card8",
+   "shot": "card",
+   "engine": "free",
+   "f0": 1808,
+   "f1": 1948,
+   "uf0": 1808
+  },
+  {
+   "id": "card9",
+   "shot": "card",
+   "engine": "free",
+   "f0": 1948,
+   "f1": 2068,
+   "uf0": 1948
+  }
+ ],
+ "lines": [
+  {
+   "scene": "card1",
+   "at": 0.6,
+   "b": 4.73,
+   "text": "扎一个小孔，烛火怎么倒过来了？",
+   "who": "",
+   "vi": 0,
+   "rec": true
+  },
+  {
+   "scene": "path",
+   "at": 9.28,
+   "b": 13,
+   "text": "烛火在烧，上下两头都在发光",
+   "who": "",
+   "vi": 1,
+   "rec": true
+  },
+  {
+   "scene": "path",
+   "at": 13.25,
+   "b": 16.53,
+   "text": "光只肯沿直线跑，不会拐弯",
+   "who": "",
+   "vi": 2,
+   "rec": true
+  },
+  {
+   "scene": "path",
+   "at": 16.78,
+   "b": 20.11,
+   "text": "上端那束光，直直穿过小孔",
+   "who": "",
+   "vi": 3,
+   "rec": true
+  },
+  {
+   "scene": "cross",
+   "at": 21.66,
+   "b": 24.84,
+   "text": "穿过去，它落到了屏的下边",
+   "who": "",
+   "vi": 4,
+   "rec": true
+  },
+  {
+   "scene": "cross",
+   "at": 25.09,
+   "b": 28.29,
+   "text": "下端那束光，反倒落在上边",
+   "who": "",
+   "vi": 5,
+   "rec": true
+  },
+  {
+   "scene": "cross",
+   "at": 28.54,
+   "b": 32.26,
+   "text": "上下换了位，像就倒过来了",
+   "who": "",
+   "vi": 6,
+   "rec": true
+  },
+  {
+   "scene": "leaves",
+   "at": 33.81,
+   "b": 38.46,
+   "text": "夏天树荫下，地上有很多小圆斑",
+   "who": "",
+   "vi": 7,
+   "rec": true
+  },
+  {
+   "scene": "leaves",
+   "at": 38.71,
+   "b": 41.98,
+   "text": "它们不是叶子形状，是圆的",
+   "who": "",
+   "vi": 8,
+   "rec": true
+  },
+  {
+   "scene": "leaves",
+   "at": 42.23,
+   "b": 46.63,
+   "text": "树缝就是小孔，那是太阳的像",
+   "who": "",
+   "vi": 9,
+   "rec": true
+  },
+  {
+   "scene": "card6",
+   "at": 48.18,
+   "b": 50.94,
+   "text": "三样东西，你也能做一遍",
+   "who": "",
+   "vi": 10,
+   "rec": true
+  },
+  {
+   "scene": "card6",
+   "at": 51.19,
+   "b": 53.92,
+   "text": "孔要小，屋子要暗",
+   "who": "",
+   "vi": 11,
+   "rec": true
+  },
+  {
+   "scene": "card7",
+   "at": 55.47,
+   "b": 59.3,
+   "text": "倒着的像，就是光走直线的证明",
+   "who": "",
+   "vi": 12,
+   "rec": true
+  },
+  {
+   "scene": "card8",
+   "at": 60.85,
+   "b": 63.98,
+   "text": "下节课，我们把它开大试试",
+   "who": "",
+   "vi": 13,
+   "rec": true
+  }
+ ],
+ "lufs": -14.1,
+ "voice": {
+  "engine": "none",
+  "lines": 14,
+  "silent": 0,
+  "off": false,
+  "stray": [],
+  "same": []
+ }
+}

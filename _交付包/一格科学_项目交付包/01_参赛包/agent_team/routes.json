@@ -1,0 +1,34 @@
+[
+  {
+    "path": "/",
+    "file": "index.html"
+  },
+  {
+    "path": "/lesson",
+    "file": "index.html"
+  },
+  {
+    "path": "/light",
+    "file": "index.html"
+  },
+  {
+    "path": "/light/:no",
+    "file": "index.html"
+  },
+  {
+    "path": "/sound",
+    "file": "index.html"
+  },
+  {
+    "path": "/sound/:no",
+    "file": "index.html"
+  },
+  {
+    "path": "/wall",
+    "file": "index.html"
+  },
+  {
+    "path": "/teacher",
+    "file": "index.html"
+  }
+]

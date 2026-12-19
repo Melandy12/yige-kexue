@@ -1,0 +1,243 @@
+<title>一格科学 · 需求说明书</title>
+
+<p>这份说明书面向需求方（某小学）与后续接手的技术人员，说清楚三件事：现在科学课到底卡在哪、这一版做到了哪一步、哪些还没做以及为什么。判断口径统一为"五年级学生能不能自己把现象看出来"，而不是"页面做得好不好看"。文末给出验收口径与退路，便于评标与验收时逐条对。</p>
+
+<h1 seq="auto">背景与目标</h1>
+
+<h2 seq="auto">背景</h2>
+
+<p>小学科学的多数课时，学生记住的是结论，不是过程。"光沿直线传播"这句话，五年级学生能背，但让他解释为什么树荫下的光斑是圆的、为什么小孔成像是倒的，多数答不上来。原因不在于课本写得不好，而在于课本只能给静态插图：光线走到哪、在哪拐弯、在哪交叉，插图画不出来，老师也很难在 40 分钟里给 40 个学生各演示一遍。</p>
+
+<p>需求方给出的原始要求有三条：一是能把小学科学课本的电子版或照片作为输入，生成一份教学资料；二是这份资料必须比只读课本或只听课效果更好，例如自动生成案例和思考题；三是不同用户生成的案例可以分享到平台上，其他人能点赞。</p>
+
+<h2 seq="auto">目标</h2>
+
+<p>这一版的目标不是做一个"电子课本"，而是做一个能让学生自己动手把现象看出来的学习页面。落成三层，每层都有可检验的判据。</p>
+
+<table>
+<thead>
+<tr>
+<th background-color="light-gray"><p>层次</p></th>
+<th background-color="light-gray"><p>做成什么样</p></th>
+<th background-color="light-gray"><p>判据（可当场验）</p></th>
+<th background-color="light-gray"><p>当前状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>内容层</p></td><td><p>按教科版课时排出可访问的学习页，每课三块知识点、两道思考题</p></td><td><p>16 课全部可打开，每课知识点与教材原文对得上，思考题答案能落到具体现象</p></td><td><p>已完成（光 8 课、声 8 课）</p></td></tr>
+<tr><td><p>表达层</p></td><td><p>把最难讲的两个现象做成能拖能看的实验，把最绕的一条因果做成动画片</p></td><td><p>学生三次操作内能自己说出规律；一条片 90 秒内讲完一条因果链</p></td><td><p>4 个实验已完成，动画片完成 1 条（共 16 课）</p></td></tr>
+<tr><td><p>社区层</p></td><td><p>学生或老师生成的作品能贴到墙上，别人能看到并点赞</p></td><td><p>发一条作品能在作品墙看到，点赞数会涨</p></td><td><p>页面与交互已完成，数据存本机，未接后端</p></td></tr>
+</tbody>
+</table>
+
+<p>三层之外明确不做的：不做题库刷题、不做成绩分析、不做家长端。这三件事会把项目从"把现象讲清楚"拽到"做教务系统"，与本项目要解决的问题不是一回事。</p>
+
+<h1 seq="auto">业务现状与流程</h1>
+
+<h2 seq="auto">现状</h2>
+
+<p>教材按 2026 教科版五年级上册排：第二单元《光》8 课、第三单元《声音》8 课。这两章的共同难点是"看不见的过程"——光的直线传播、反射、折射、色散，声音的振动、传播、高低强弱，全部是瞬时发生、无法停留观察的过程。</p>
+
+<p>学校现有的手段有两类：一是课本插图加老师口述，二是实验室器材演示。前者的问题是无法呈现过程，后者的问题是"一人做、全班看"：一套棱镜、一个音叉，四十多个学生轮不过来，后排基本看不清。</p>
+
+<h2 seq="auto">现有处理流程</h2>
+
+<p>一节科学课的准备与实施，实际走八步。每一步的耗时和断点如下，这也是本产品要插进去的位置。</p>
+
+<table>
+<thead>
+<tr>
+<th background-color="light-gray"><p>步骤</p></th>
+<th background-color="light-gray"><p>现在怎么做</p></th>
+<th background-color="light-gray"><p>耗时</p></th>
+<th background-color="light-gray"><p>断点</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>1 备课找素材</p></td><td><p>翻教材、找视频、找图</p></td><td><p>30 至 60 分钟</p></td><td><p>找到的视频与教材口径不一致，常常要自己剪</p></td></tr>
+<tr><td><p>2 做课件</p></td><td><p>PPT 贴图加文字</p></td><td><p>40 分钟以上</p></td><td><p>课件是静态的，过程讲不出来</p></td></tr>
+<tr><td><p>3 课堂讲解</p></td><td><p>照课件讲结论</p></td><td><p>10 分钟</p></td><td><p>学生听懂"是什么"，不知道"为什么"</p></td></tr>
+<tr><td><p>4 演示实验</p></td><td><p>教师台上做</p></td><td><p>5 至 8 分钟</p></td><td><p>后排看不见，只能听结论</p></td></tr>
+<tr><td><p>5 学生记录</p></td><td><p>填实验记录单</p></td><td><p>10 分钟</p></td><td><p>记录的是别人看到的现象</p></td></tr>
+<tr><td><p>6 作业</p></td><td><p>课本习题</p></td><td><p>课后</p></td><td><p>无法回看过程，错了不知道为什么错</p></td></tr>
+<tr><td><p>7 批改</p></td><td><p>教师逐份改</p></td><td><p>20 分钟以上</p></td><td><p>只能看到答案对错，看不到理解深度</p></td></tr>
+<tr><td><p>8 复习</p></td><td><p>重讲一遍</p></td><td><p>不定</p></td><td><p>还是同一套静态材料</p></td></tr>
+</tbody>
+</table>
+
+<h2 seq="auto">现状的主要矛盾</h2>
+
+<p>第一条是"要过程、只有结论"。学生需要看到光在哪个点拐弯、声音怎么一层层推过去，而课本只能给定格画面。第二条是"要人人动手、器材只有一套"。实验本身不难，卡在数量。第三条是"要个性化、老师时间不够"。同一个班里，有人卡在"光为什么走直线"，有人已经能推小孔成像的像为什么倒，一套材料喂不饱两头。</p>
+
+<p>这三条矛盾的共同解法不是"再多做几个 PPT"，而是把过程做成可以反复播放、可以自己拖动的状态。这也决定了本产品的形态是网页，而不是文档或视频单件：网页能交互、能反复看、能一人一份。</p>
+
+<h1 seq="auto">需求范围</h1>
+
+<h2 seq="auto">范围内</h2>
+
+<table>
+<thead>
+<tr>
+<th background-color="light-gray"><p>编号</p></th>
+<th background-color="light-gray"><p>需求</p></th>
+<th background-color="light-gray"><p>交付形态</p></th>
+<th background-color="light-gray"><p>状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>R1</p></td><td><p>按教科版课时排出学习页，覆盖《光》《声》两章共 16 课</p></td><td><p>章目录页 + 通用课时页，数据驱动</p></td><td><p>已完成</p></td></tr>
+<tr><td><p>R2</p></td><td><p>每课呈现三块知识点、两道思考题，答案可展开</p></td><td><p>课时页固定区块</p></td><td><p>已完成</p></td></tr>
+<tr><td><p>R3</p></td><td><p>把最难讲的现象做成可自己拖动的交互实验</p></td><td><p>4 个 WebGL 实验：棱镜色散、平面镜反射、真空罩传声、音叉振动</p></td><td><p>已完成</p></td></tr>
+<tr><td><p>R4</p></td><td><p>把一条因果链做成带配音的动画讲解，嵌进课时页</p></td><td><p>小孔成像 68.9 秒片，第 2 课内播放</p></td><td><p>已完成 1 条</p></td></tr>
+<tr><td><p>R5</p></td><td><p>学生或老师生成的内容可以贴上作品墙，别人能点赞</p></td><td><p>作品墙页 + 本地点赞</p></td><td><p>页面完成，数据未上后端</p></td></tr>
+<tr><td><p>R6</p></td><td><p>教师端能看到投稿并做处理</p></td><td><p>教师端页</p></td><td><p>页面完成，评审流未接后端</p></td></tr>
+<tr><td><p>R7</p></td><td><p>公开可分发的访问链接，手机可看</p></td><td><p>妙搭平台托管，匿名可读</p></td><td><p>已完成</p></td></tr>
+</tbody>
+</table>
+
+<h2 seq="auto">范围外</h2>
+
+<p>以下四项本轮明确不做，且都在需求方原话之外，属于"看起来顺理成章但会把项目带偏"的扩展，写在这里是为了验收时不被追加。</p>
+
+<p>一是账号体系与真实后端。做账号就要做注册、找回、权限、数据迁移，一套下来远超本轮周期，而它并不让学生更懂光。二是"拍照即生成"的自动管线。需求方原话提到输入课本照片就能生成，这条本轮没有做成产品功能，原因见下一节假设与依赖。三是跨校共享与内容审核。四是家长端与学习报告。</p>
+
+<h2 seq="auto">假设与依赖</h2>
+
+<table>
+<thead>
+<tr>
+<th background-color="light-gray"><p>假设</p></th>
+<th background-color="light-gray"><p>如果它不成立</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>教材为 2026 教科版五年级上册，章序为《光》《声》</p></td><td><p>换版本或换年级，课时数据要重排，交互实验可复用，动画片要重做</p></td></tr>
+<tr><td><p>课堂以教师投屏为主，学生不人手一机</p></td><td><p>若学生自带设备，需要加账号、加触屏适配、加学习记录</p></td></tr>
+<tr><td><p>教室内可访问公网，能播在线视频</p></td><td><p>若内网隔离，视频与页面要整体本地化部署</p></td></tr>
+<tr><td><p>课本照片质量可用于人工校对，不要求自动识别</p></td><td><p>若要求"拍一页就出学习页"，需要另做识别与生成链路，属于下一阶段</p></td></tr>
+<tr><td><p>AI 配音与 AI 生成内容可以明示标注</p></td><td><p>若不允许 AI 参与，配音需改真人录制，成片需重出</p></td></tr>
+</tbody>
+</table>
+
+<p>关于第二条需求（自动生成案例与思考题）的实现方式需要说明：本轮的 16 课内容是按教材人工编排、逐条核对的，生成环节由 AI 辅助起草，但每条知识点都对照了教材原文，每个数字都实算过。之所以没有做成"上传照片自动出页面"的产品功能，是因为自动识别教材版面并保证知识点不出错的可靠性，目前还不足以直接给学生用；先保证内容正确，再谈自动化，是这一版的取舍。</p>
+
+<h1 seq="auto">功能与结构</h1>
+
+<h2 seq="auto">功能清单</h2>
+
+<table>
+<thead>
+<tr>
+<th background-color="light-gray"><p>模块</p></th>
+<th background-color="light-gray"><p>功能点</p></th>
+<th background-color="light-gray"><p>用户可见效果</p></th>
+<th background-color="light-gray"><p>状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>首页</p></td><td><p>两章入口、作品墙入口、教师端入口</p></td><td><p>进来先看到"今天从哪个现象开始"</p></td><td><p>完成</p></td></tr>
+<tr><td><p>章目录</p></td><td><p>8 课列表，每课一句钩子</p></td><td><p>不用翻教材就知道每课讲什么</p></td><td><p>完成</p></td></tr>
+<tr><td><p>课时页</p></td><td><p>标题钩子、动画块、实验块、三块知识点、两道思考题、顺手能做</p></td><td><p>一页读完一课，能动手、能自查</p></td><td><p>完成</p></td></tr>
+<tr><td><p>棱镜色散实验</p></td><td><p>拖动棱镜角度，白光散成七色，屏上色带随角度移动</p></td><td><p>自己把彩虹"推"出来</p></td><td><p>完成</p></td></tr>
+<tr><td><p>平面镜反射实验</p></td><td><p>拖动镜面与光源，入射角等于反射角实时可见</p></td><td><p>看角度而不是背结论</p></td><td><p>完成</p></td></tr>
+<tr><td><p>真空罩实验</p></td><td><p>抽气过程中声波逐渐消失，空气分子变稀</p></td><td><p>理解声音要靠介质</p></td><td><p>完成</p></td></tr>
+<tr><td><p>音叉实验</p></td><td><p>敲击后波形与疏密波同步动画，可调力度</p></td><td><p>看见"振动产生声音"</p></td><td><p>完成</p></td></tr>
+<tr><td><p>动画片</p></td><td><p>小孔成像 9 幕，AI 配音，字幕</p></td><td><p>90 秒看懂像为什么倒</p></td><td><p>完成 1 条</p></td></tr>
+<tr><td><p>作品墙</p></td><td><p>投稿、列表、点赞</p></td><td><p>看到同班同学的做法</p></td><td><p>前端完成</p></td></tr>
+<tr><td><p>教师端</p></td><td><p>投稿列表、处理动作</p></td><td><p>老师能把关</p></td><td><p>前端完成</p></td></tr>
+</tbody>
+</table>
+
+<h2 seq="auto">软件结构</h2>
+
+<p>工程为单页应用，构建后是一组静态文件，不含服务端。技术栈与分层如下，改动时按这一层一层找。</p>
+
+<table>
+<thead>
+<tr>
+<th background-color="light-gray"><p>层</p></th>
+<th background-color="light-gray"><p>目录</p></th>
+<th background-color="light-gray"><p>职责</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>路由与壳</p></td><td><p>src/app.tsx、src/components/Layout.tsx</p></td><td><p>七条路由、页头页脚、字体与配色变量</p></td></tr>
+<tr><td><p>页面</p></td><td><p>src/pages/</p></td><td><p>首页、章目录、课时页、作品墙、教师端</p></td></tr>
+<tr><td><p>交互组件</p></td><td><p>src/components/</p></td><td><p>四个 WebGL 实验、视频块、通用 UI</p></td></tr>
+<tr><td><p>三维与渲染</p></td><td><p>src/three/</p></td><td><p>棱镜、反射、声音三个场景的参数化模型</p></td></tr>
+<tr><td><p>内容数据</p></td><td><p>src/data/</p></td><td><p>课时内容、章节信息、标题钩子、作品墙种子数据</p></td></tr>
+<tr><td><p>静态资源</p></td><td><p>public/films/</p></td><td><p>动画片 720p 与封面，按课时编号命名</p></td></tr>
+</tbody>
+</table>
+
+<h2 seq="auto">接口约定</h2>
+
+<p>有三处约定必须守住，否则构建或上线会出错。</p>
+
+<table>
+<thead>
+<tr>
+<th background-color="light-gray"><p>约定</p></th>
+<th background-color="light-gray"><p>内容</p></th>
+<th background-color="light-gray"><p>违反后果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>路由</p></td><td><p>/、/lesson、/light、/light/:no、/sound、/sound/:no、/wall、/teacher 共 8 条，写进 routes.json</p></td><td><p>上线后直接输二级路径 404</p></td></tr>
+<tr><td><p>课时数据</p></td><td><p>ILesson：id、no、title、summary、points 三条、questions 两条，可选 lab 与 film</p></td><td><p>课时页取不到字段会白屏或空白块</p></td></tr>
+<tr><td><p>静态资源</p></td><td><p>public 下的路径一律用 BASE 前缀拼，不写裸根路径</p></td><td><p>应用挂在子路径下时图片与视频全 404</p></td></tr>
+</tbody>
+</table>
+
+<h1 seq="auto">验收与排期</h1>
+
+<h2 seq="auto">验收口径</h2>
+
+<p>验收按五组判据逐条过，全部可当场演示，不依赖任何主观打分。</p>
+
+<table>
+<thead>
+<tr>
+<th background-color="light-gray"><p>组</p></th>
+<th background-color="light-gray"><p>判据</p></th>
+<th background-color="light-gray"><p>实测</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>内容</p></td><td><p>16 课可打开，每课三块知识点两条思考题，与教材口径一致</p></td><td><p>16/16，知识点逐条对过教材</p></td></tr>
+<tr><td><p>交互</p></td><td><p>4 个实验可拖可调，参数变化立即反映在画面上</p></td><td><p>4/4 可用</p></td></tr>
+<tr><td><p>视频</p></td><td><p>时长 60 至 90 秒，响度 -14 上下 1 LUFS，字幕不出安全区，知识点无错</p></td><td><p>68.9 秒，-14.1 LUFS，文字出界 0 处，内容约束 6/6</p></td></tr>
+<tr><td><p>分发</p></td><td><p>公网链接匿名可打开，手机可播视频</p></td><td><p>首页与视频均 200，无需登录</p></td></tr>
+<tr><td><p>工程</p></td><td><p>零环境变量可构建，产物含 routes.json 与视频文件</p></td><td><p>构建通过，产物含 films 与 8 条路由</p></td></tr>
+</tbody>
+</table>
+
+<h2 seq="auto">排期</h2>
+
+<p>本轮已完成的与下一阶段的边界如下，未完成项都写明了缺什么、补上要多久。</p>
+
+<table>
+<thead>
+<tr>
+<th background-color="light-gray"><p>阶段</p></th>
+<th background-color="light-gray"><p>内容</p></th>
+<th background-color="light-gray"><p>状态</p></th>
+</tr>
+</thead>
+<tbody>
+<tr><td><p>P1 版面与配色</p></td><td><p>纸白底色、墨绿主色、站酷快乐体、童趣插画风格</p></td><td><p>完成</p></td></tr>
+<tr><td><p>P2 内容排课</p></td><td><p>两章 16 课课时数据与章目录</p></td><td><p>完成</p></td></tr>
+<tr><td><p>P3 交互实验</p></td><td><p>四个 WebGL 实验与课时页装配</p></td><td><p>完成</p></td></tr>
+<tr><td><p>P4 视频管线</p></td><td><p>剧本、画面、AI 配音、成片、嵌入</p></td><td><p>完成 1 条，管线可复用</p></td></tr>
+<tr><td><p>P5 社区与教师端</p></td><td><p>作品墙、点赞、教师处理</p></td><td><p>前端完成</p></td></tr>
+<tr><td><p>P6 发布</p></td><td><p>构建、发布、匿名可读</p></td><td><p>完成</p></td></tr>
+<tr><td><p>P7 剩余视频</p></td><td><p>其余 15 课的动画片</p></td><td><p>未开始，按现管线每条约 1 天</p></td></tr>
+<tr><td><p>P8 后端</p></td><td><p>账号、投稿、点赞落库、审核流</p></td><td><p>未开始，需 2 至 3 周</p></td></tr>
+</tbody>
+</table>
+
+<h2 seq="auto">退路</h2>
+
+<p>三条退路，都是"出问题时先保住能演示的部分"，不推倒重来。</p>
+
+<p>一，视频出不来时删掉课时数据里的 film 字段即可，页面不依赖视频，其余内容照常可用。二，后端来不及就继续用浏览器本地存储，但在页面上明确写"记录只存在这台电脑"，不让用户误以为能跨设备。三，教材版本一变，只改 lessons.ts 的内容与章信息，三个三维场景和视频块不用动，因为它们接收的是参数不是课文。</p>

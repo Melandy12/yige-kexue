@@ -1,0 +1,32 @@
+[
+ {
+  "rule": "必须出现「小孔」",
+  "pass": true,
+  "detail": "旁白里有"
+ },
+ {
+  "rule": "必须出现「直线」",
+  "pass": true,
+  "detail": "旁白里有"
+ },
+ {
+  "rule": "必须出现「倒」",
+  "pass": true,
+  "detail": "旁白里有"
+ },
+ {
+  "rule": "片长 60–90 秒",
+  "pass": true,
+  "detail": "现在 68.9 秒"
+ },
+ {
+  "rule": "8–10 幕",
+  "pass": true,
+  "detail": "现在 9 幕"
+ },
+ {
+  "rule": "每句不超过 18 字",
+  "pass": true,
+  "detail": ""
+ }
+]

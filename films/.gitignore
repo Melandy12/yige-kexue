@@ -1,0 +1,10 @@
+# 渲染中间产物（可由 film.json + scene.js 重算）
+**/.shots/
+pinhole/out/frames/
+pinhole/out/_sheet/
+pinhole/voice/scenes/
+
+# 合成结果由「配乐 + 逐句配音」重混，不重复占仓库
+pinhole/out/mix.wav
+
+# 入库：母版 mp4、配乐源 music.wav、质检报告 check.md、静帧预览 stills/

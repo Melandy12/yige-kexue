@@ -1,0 +1,7 @@
+"检查项","URL","方法","状态码","字节"
+"首页","https://xcnw6w23ldqi.doubao.link/app/app_17m7cwqtbcn/","GET","200","35681"
+"课时页 light-2","https://xcnw6w23ldqi.doubao.link/app/app_17m7cwqtbcn/light/2","GET","200","35681"
+"章目录 light","https://xcnw6w23ldqi.doubao.link/app/app_17m7cwqtbcn/light","GET","200","35681"
+"作品墙","https://xcnw6w23ldqi.doubao.link/app/app_17m7cwqtbcn/wall","GET","200","35681"
+"视频 720p","https://xcnw6w23ldqi.doubao.link/app/app_17m7cwqtbcn/films/light-2.mp4","GET","200","2562213"
+"视频封面","https://xcnw6w23ldqi.doubao.link/app/app_17m7cwqtbcn/films/light-2.jpg","GET","200","39326"

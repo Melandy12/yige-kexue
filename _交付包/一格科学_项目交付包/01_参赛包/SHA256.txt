@@ -1,0 +1,17 @@
+# 一格科学 · 参赛包校验清单
+# 生成 2026-12-19 · 校验方式：Get-FileHash -Algorithm SHA256
+# 用法：certutil -hashfile agent_team.zip SHA256，与下面第一条比对
+
+4b33022085f58bf4852d7ce8358edc434c0fc0d937995c2a6996284087269e08  agent_team.zip
+
+## agent_team.zip 内文件（按路径排序）
+c6f6086915e9c62cafe4311165ee3be11d96f8689e8deaeb96371c91c38c138c  AGENT.md
+7d111d007dbaae37f5f42dbcfc46c07914187c9db6c896526d9d536760441d2b  README.md
+595beeeda54b48ae9047d37f05e54416cf4cbc26464f1b84803f663359d20f8e  package.json
+f6d1a23fb7eb9f6b3fe54fc5287b83d757c009bd89d1914ca58f11982f081fda  routes.json
+fa19084ddb4841c546b67e3875492b0f8840958f2c8a6b954655cd7fc6fa1f9a  src/components/DispersionLab.tsx
+71c221c76c39f4c2bff1c58ebd311c3465e4378d55386a7517539fd18cc49fe3  src/components/LessonFilm.tsx
+ebbdae01529c65ae871cd9b11326459ed5a13bacbd50759b55bb006804d57a34  src/data/lessons.ts
+0cc148d43ab0bca5c7d3f2450794ba5ed78fb1645de8aedf7fe51b434ff99a1f  src/pages/LessonView/LessonView.tsx
+91b545cce1c21757f436b1567233b837a6a1a5642f2d0eea03975c1d9afe4a0d  src/three/prism.ts
+dc6c13790009fd6c7373981f4369e470960b889030b9f0affa90c7710c6aabaa  一格科学_技术方案.md
